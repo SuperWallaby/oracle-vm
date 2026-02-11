@@ -1,0 +1,15 @@
+services:
+  coturn:
+    image: instrumentisto/coturn:4.6
+    container_name: coturn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      # Main config
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+      # Let's Encrypt certs on the VM (issue with certbot on the host)
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      # Logs (optional)
+      - ./logs:/var/log/turn:rw
+    command: ["-c", "/etc/coturn/turnserver.conf", "-v"]
+
